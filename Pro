@@ -1,0 +1,78 @@
+#include <iostream>
+#include<cstdlib>
+using namespace std ;
+const int N = 10; 
+
+void bubbleSort(int T[], int n) {
+    for (int i = 0; i < n - 1; i++) {
+        for (int j = 0; j < n - i - 1; j++) {
+            if (T[j] > T[j + 1]) {
+                int tmp = T[j];
+                T[j] = T[j + 1];
+                T[j + 1] = tmp;
+            }
+        }
+    }
+}
+
+
+
+void selectionSort(int T[], int n) {
+    for (int i = 0; i < n - 1; i++) {
+        int minIndex = i;
+        for (int j = i + 1; j < n; j++)
+            if (T[j] < T[minIndex])
+                minIndex = j;
+        int tmp = T[i];
+        T[i] = T[minIndex];
+        T[minIndex] = tmp;
+    }
+}
+
+
+void insertionSort(int T[], int n) {
+    for (int i = 1; i < n; i++) {
+        int key = T[i];
+        int j = i - 1;
+        while (j >= 0 && T[j] > key) {
+            T[j + 1] = T[j];
+            j--;
+        }
+        T[j + 1] = key;
+    }
+}
+
+
+void afficher(int T[], int n) {
+    for (int i = 0; i < n; i++)
+        cout << T[i] << " ";
+    cout << endl;
+}
+
+
+int main() {
+    int T[N] = {35, 12, 89, 45, 67, 23, 10, 90, 56, 2}; 
+
+    cout << "Tableau initial : ";
+    afficher(T, N);
+
+    int A[N];
+
+    
+    for (int i = 0; i < N; i++) A[i] = T[i];
+    bubbleSort(A, N);
+    cout << "Après tri à bulles : ";
+    afficher(A, N);
+
+    
+    for (int i = 0; i < N; i++) A[i] = T[i];
+    selectionSort(A, N);
+    cout << "Après tri par sélection : ";
+    afficher(A, N);
+    for (int i = 0; i < N; i++) A[i] = T[i];
+    insertionSort(A, N);
+    cout << "Après tri par insertion : ";
+    afficher(A, N);
+
+    return 0;
+}
